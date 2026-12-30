@@ -1,0 +1,71 @@
+@font-face{font-family:'Chakra Petch';font-weight:400;font-style:normal;font-display:block;src:url(fonts/ChakraPetch-400.woff) format('woff')}
+@font-face{font-family:'Chakra Petch';font-weight:500;font-style:normal;font-display:block;src:url(fonts/ChakraPetch-500.woff) format('woff')}
+@font-face{font-family:'Chakra Petch';font-weight:600;font-style:normal;font-display:block;src:url(fonts/ChakraPetch-600.woff) format('woff')}
+@font-face{font-family:'Chakra Petch';font-weight:700;font-style:normal;font-display:block;src:url(fonts/ChakraPetch-700.woff) format('woff')}
+@font-face{font-family:'Michroma';font-weight:400;font-style:normal;font-display:block;src:url(fonts/Michroma-400.woff) format('woff')}
+:root{
+  --void:#05040b;
+  --hull:#e8eef8;
+  --ion:#5fd4ff;
+  --flare:#ff3b3b;
+  --mend:#3dff9a;
+  --mute:#8a90a8;
+  --gold:#ffd23a;
+  --line:rgba(232,238,248,.16);
+  --display:'Michroma','Eurostile','Trebuchet MS',sans-serif;
+  --hud:'Chakra Petch','Segoe UI',system-ui,sans-serif;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--void);color:var(--hull);font-family:var(--hud);overflow:hidden}
+h1{margin:0;font-family:var(--display);font-weight:400;line-height:1}
+.gate .go{font:400 calc(var(--u)*15) var(--display);letter-spacing:.06em;padding:calc(var(--u)*13) calc(var(--u)*24);color:var(--hull);cursor:pointer;border:0;background:rgba(255,59,59,.16);box-shadow:inset 0 0 0 1px rgba(255,59,59,.75);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.gate .go:hover,.gate .go:focus-visible{background:rgba(255,59,59,.42);outline:none}.gate button:disabled{opacity:.45}
+/* ================= Anmeldung, Startbildschirm und Menüseiten (über das ganze Fenster) ================= */
+.gate,.ui{--u:clamp(.9px,min(100vw/1240,100vh/800),1.6px);font-size:calc(var(--u)*15)}
+.gate,.pg,.backdrop{position:fixed;inset:0}
+.gate{z-index:60;overflow:auto;display:grid;align-items:center;background:radial-gradient(90% 90% at 78% 30%,#1a0c2e 0%,#0a0718 48%,var(--void) 100%)}
+.backdrop{display:none;background:radial-gradient(90% 90% at 78% 30%,#1a0c2e 0%,#0a0718 48%,var(--void) 100%);overflow:hidden;z-index:20}
+.ui.page .backdrop{display:block}
+.ui.page:not([data-s="menu"]) .backdrop .hero{opacity:0}
+.ui .st,.lobby+.actions .st{font-size:calc(var(--u)*14.5)}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation:tw 6s var(--d) infinite ease-in-out}
+@keyframes tw{50%{opacity:.12}}
+.hero{position:absolute;right:max(1vw,calc(50vw - var(--u)*640));bottom:0;height:min(96%,72vw);width:auto;transition:opacity .3s;pointer-events:none}
+.heye{transform-origin:320px 230px;animation:blink 9s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.hpup{animation:look 13s infinite ease-in-out}
+@keyframes look{0%,18%,100%{transform:translateX(0)}24%,44%{transform:translateX(-46px)}52%,74%{transform:translateX(40px)}82%{transform:none}}
+.hship{animation:hover 5s infinite ease-in-out}
+@keyframes hover{50%{transform:translateY(-12px)}}
+.hfl{transform-origin:320px 652px;animation:flame .24s infinite alternate}
+@keyframes flame{to{transform:scaleY(.72);opacity:.75}}
+.logo{display:grid;gap:calc(var(--u)*8)}
+.logo b{font-family:var(--display);font-weight:400;font-size:calc(var(--u)*50);line-height:1;color:#fff}
+.logo b span{color:var(--flare)}
+.logo i{font-style:normal;font-weight:600;font-size:calc(var(--u)*14.5);letter-spacing:.38em;text-transform:uppercase;color:var(--ion)}
+.gbox{position:relative;display:grid;gap:calc(var(--u)*14);width:min(calc(var(--u)*400),100vw - 48px);margin:calc(var(--u)*70) auto calc(var(--u)*30) max(24px,calc(50vw - var(--u)*500))}
+.gbox .logo{margin-bottom:calc(var(--u)*18)}
+.gbox .logo b{font-size:min(calc(var(--u)*46),10.6vw)}.gbox .logo i{font-size:min(calc(var(--u)*13.5),3.1vw)}
+.gbox h1{font-size:calc(var(--u)*24)}
+.gbox form{display:grid;gap:calc(var(--u)*7)}
+.gbox label{font-weight:600;color:#c4cadb;margin-top:calc(var(--u)*6)}
+.gbox form .go{margin-top:calc(var(--u)*14)}
+.gbox .go{justify-self:start}
+.gbox p{margin:0}
+.gerr{color:#ff9c94;min-height:1.4em}
+.link{justify-self:start;display:inline-flex;align-items:center;gap:.4em;font:600 calc(var(--u)*15) var(--hud);color:var(--ion);background:none;border:0;padding:calc(var(--u)*6) 0;cursor:pointer;text-align:left}
+.link:hover{text-decoration:underline}
+.link:focus-visible,.nav-on .link:focus{outline:2px solid var(--flare);outline-offset:3px}
+.link .ico{width:1.1em;height:1.1em}
+.glang{position:absolute;right:20px;top:18px;display:flex;gap:6px;z-index:2}
+.glang button{font:700 calc(var(--u)*13) var(--hud);min-width:40px;min-height:36px;color:var(--mute);background:rgba(8,11,22,.8);border:1px solid rgba(232,238,248,.22);cursor:pointer}
+.glang button[aria-pressed="true"]{color:#fff;border-color:var(--ion)}
+.gate :is(button,input):focus-visible{outline:2px solid var(--ion);outline-offset:2px}
+.gate input,.ui input,.ui select,.gform input{box-sizing:border-box;width:100%;font:600 max(16px,calc(var(--u)*16)) var(--hud);color:var(--hull);background:rgba(10,13,28,.86);border:1px solid rgba(232,238,248,.3);padding:calc(var(--u)*10) calc(var(--u)*12);border-radius:0}
+.ui :is(input,select):focus,.gform input:focus{border-color:var(--ion);box-shadow:0 0 0 1px var(--ion);outline:none}
+.ico{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.3em}
+@media (max-width:900px){.gate .hero{opacity:.32;right:-18vw;height:auto;width:110vw}}
+@media (prefers-reduced-motion:reduce){.sky i,.heye,.hpup,.hship,.hfl{animation:none}}
